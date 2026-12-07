@@ -4,6 +4,8 @@ import (
 	"log"
 	"net/http"
 	"time"
+
+	"github.com/ferreirazdev/d01-http/api"
 )
 
 func main() {
@@ -13,6 +15,7 @@ func main() {
 		ReadTimeout:       10 * time.Second,
 		WriteTimeout:      10 * time.Second,
 		IdleTimeout:       60 * time.Second,
+		Handler:           api.NewStore().Routes(),
 	}
 
 	log.Printf("listenig on %s", srv.Addr)
